@@ -13,19 +13,6 @@ const BUILDING_SCENES := {
 	"gazebo": preload("res://scenes/buildings/gazebo.tscn"),
 }
 
-const BUILDABLE_CATALOG := [
-	{
-		"type": "bakery",
-		"name": "Cozy Bakery",
-		"icon": preload("res://assets/buildings/bakery.svg"),
-	},
-	{
-		"type": "gazebo",
-		"name": "Garden Gazebo",
-		"icon": preload("res://assets/buildings/gazebo.svg"),
-	},
-]
-
 var _environment: TownEnvironment
 var _buildings: Array[BuildingBase] = []
 var _selected_building: BuildingBase = null

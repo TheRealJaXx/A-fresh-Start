@@ -19,7 +19,6 @@ func _ready() -> void:
 	_building_manager.town_changed.connect(_save_town_state)
 	_building_manager.feedback_message.connect(_hud.show_toast)
 
-	_hud.setup_build_catalog(BuildingManager.BUILDABLE_CATALOG)
 	_hud.build_selected.connect(_on_build_selected)
 	_hud.move_requested.connect(_building_manager.start_moving_selected)
 	_hud.confirm_requested.connect(_building_manager.confirm_move)

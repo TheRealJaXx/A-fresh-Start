@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/buildings/bakery.svg" id="2_bakery_icon"]
+[ext_resource type="Texture2D" path="res://assets/buildings/gazebo.svg" id="3_gazebo_icon"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -98,7 +100,7 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -260.0
-offset_top = -220.0
+offset_top = -245.0
 offset_right = 260.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -127,6 +129,28 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
+
+[node name="BakeryButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuItems"]
+custom_minimum_size = Vector2(160, 96)
+layout_mode = 2
+theme_override_constants/icon_max_width = 48
+theme_override_font_sizes/font_size = 15
+text = "Cozy Bakery"
+icon = ExtResource("2_bakery_icon")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="GazeboButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuItems"]
+custom_minimum_size = Vector2(160, 96)
+layout_mode = 2
+theme_override_constants/icon_max_width = 48
+theme_override_font_sizes/font_size = 15
+text = "Garden Gazebo"
+icon = ExtResource("3_gazebo_icon")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
 
 [node name="BottomActionRow" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock"]
 layout_mode = 2
