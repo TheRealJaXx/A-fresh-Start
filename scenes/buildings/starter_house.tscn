@@ -9,6 +9,8 @@ display_name = "Starter Cottage"
 footprint_radius = 86.0
 hit_box_size = Vector2(184, 176)
 hit_box_offset = Vector2(0, -48)
+build_time_seconds = 10.0
+income_per_minute = 6.0
 
 [node name="Sprite2D" parent="VisualRoot" index="0"]
 position = Vector2(0, -56)

@@ -1,16 +1,18 @@
 class_name SaveManager
 extends Node
 
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 
 
 func has_save() -> bool:
 	return FileAccess.file_exists(WorldConfig.SAVE_PATH)
 
 
-func save_town(buildings_data: Array, camera_pos: Vector2, camera_zoom: float) -> bool:
+func save_town(buildings_data: Array, camera_pos: Vector2, camera_zoom: float, coins: int = 0) -> bool:
 	var payload := {
 		"version": SAVE_VERSION,
+		"coins": coins,
+		"saved_unix": Time.get_unix_time_from_system(),
 		"buildings": buildings_data,
 		"camera": {
 			"x": camera_pos.x,

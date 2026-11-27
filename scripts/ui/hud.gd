@@ -12,10 +12,15 @@ signal recenter_requested
 const BASE_PADDING := 18.0
 
 @onready var _safe_margin: MarginContainer = $SafeMargin
-@onready var _hint_label: Label = $SafeMargin/RootControl/TopLeftCard/VBox/HintLabel
+@onready var _top_left_card: PanelContainer = $SafeMargin/RootControl/TopLeftRow/TopLeftCard
+@onready var _hint_label: Label = $SafeMargin/RootControl/TopLeftRow/TopLeftCard/VBox/HintLabel
+@onready var _coin_card: PanelContainer = $SafeMargin/RootControl/TopLeftRow/CoinCard
+@onready var _coin_amount_label: Label = $SafeMargin/RootControl/TopLeftRow/CoinCard/CoinVBox/CoinAmountLabel
+@onready var _income_rate_label: Label = $SafeMargin/RootControl/TopLeftRow/CoinCard/CoinVBox/IncomeRateLabel
 @onready var _build_menu_panel: PanelContainer = $SafeMargin/RootControl/BottomDock/BuildMenuPanel
-@onready var _bakery_button: Button = $SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuItems/BakeryButton
 @onready var _gazebo_button: Button = $SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuItems/GazeboButton
+@onready var _bakery_button: Button = $SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuItems/BakeryButton
+@onready var _market_button: Button = $SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuItems/MarketButton
 @onready var _build_bar: PanelContainer = $SafeMargin/RootControl/BottomDock/BottomActionRow/BuildBar
 @onready var _build_button: Button = $SafeMargin/RootControl/BottomDock/BottomActionRow/BuildBar/BuildButton
 @onready var _selection_bar: PanelContainer = $SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar
@@ -30,7 +35,6 @@ const BASE_PADDING := 18.0
 @onready var _zoom_in_button: Button = $SafeMargin/RootControl/TopRightControls/ZoomInButton
 @onready var _zoom_out_button: Button = $SafeMargin/RootControl/TopRightControls/ZoomOutButton
 @onready var _center_button: Button = $SafeMargin/RootControl/TopRightControls/CenterButton
-@onready var _top_left_card: PanelContainer = $SafeMargin/RootControl/TopLeftCard
 
 var _toast_tween: Tween
 
@@ -41,8 +45,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_update_safe_area_margins)
 
 	_build_button.pressed.connect(_on_build_toggle_pressed)
-	_bakery_button.pressed.connect(func() -> void: _on_build_option_pressed("bakery"))
 	_gazebo_button.pressed.connect(func() -> void: _on_build_option_pressed("gazebo"))
+	_bakery_button.pressed.connect(func() -> void: _on_build_option_pressed("bakery"))
+	_market_button.pressed.connect(func() -> void: _on_build_option_pressed("market"))
 	_move_button.pressed.connect(func() -> void: move_requested.emit())
 	_confirm_button.pressed.connect(func() -> void: confirm_requested.emit())
 	_cancel_button.pressed.connect(func() -> void: cancel_requested.emit())
@@ -58,6 +63,11 @@ func _ready() -> void:
 	_hint_label.text = "Drag to explore • Tap a building or Build"
 
 
+func set_money(coins: int, income_per_minute: float) -> void:
+	_coin_amount_label.text = "$%d" % coins
+	_income_rate_label.text = "+$%d/min" % int(round(income_per_minute))
+
+
 func show_idle() -> void:
 	_build_bar.visible = true
 	_selection_bar.visible = false
@@ -66,13 +76,23 @@ func show_idle() -> void:
 	_hint_label.text = "Drag to explore • Tap a building or Build"
 
 
-func show_selected(building_name: String) -> void:
-	_building_name_label.text = building_name
+func show_selected(building: BuildingBase) -> void:
+	update_selected_building_info(building)
 	_build_bar.visible = true
 	_selection_bar.visible = true
 	_placement_bar.visible = false
 	_build_menu_panel.visible = false
-	_hint_label.text = "Selected %s • Tap Move to relocate" % building_name
+	_hint_label.text = "Selected %s • Tap Move to relocate" % building.display_name
+
+
+func update_selected_building_info(building: BuildingBase) -> void:
+	if building == null:
+		return
+	if building.is_under_construction:
+		var rem_text := WorldConfig.format_duration(building.get_remaining_build_seconds())
+		_building_name_label.text = "%s • %s left" % [building.display_name, rem_text]
+	else:
+		_building_name_label.text = "%s • +$%d/min" % [building.display_name, int(round(building.income_per_minute))]
 
 
 func show_move_mode(building_name: String, is_valid: bool, is_new_placement: bool = false) -> void:
@@ -151,6 +171,7 @@ func _update_safe_area_margins() -> void:
 func _apply_styles() -> void:
 	var card_style := _make_panel_style(Color(0.996, 0.984, 0.949, 0.96), Color(0.847, 0.788, 0.651, 1.0), 22)
 	_top_left_card.add_theme_stylebox_override("panel", card_style)
+	_coin_card.add_theme_stylebox_override("panel", card_style)
 	_build_menu_panel.add_theme_stylebox_override("panel", card_style)
 	_build_bar.add_theme_stylebox_override("panel", card_style)
 	_selection_bar.add_theme_stylebox_override("panel", card_style)
@@ -164,7 +185,7 @@ func _apply_styles() -> void:
 	_style_button(_confirm_button, Color(0.20, 0.67, 0.37), Color(0.24, 0.75, 0.43), Color(0.15, 0.54, 0.29), Color.WHITE)
 	_style_button(_cancel_button, Color(0.93, 0.89, 0.82), Color(0.89, 0.84, 0.76), Color(0.83, 0.77, 0.68), Color(0.22, 0.24, 0.20))
 
-	for card_btn in [_bakery_button, _gazebo_button]:
+	for card_btn in [_gazebo_button, _bakery_button, _market_button]:
 		_style_button(
 			card_btn,
 			Color(0.985, 0.968, 0.915),

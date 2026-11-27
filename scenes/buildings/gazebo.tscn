@@ -9,6 +9,8 @@ display_name = "Garden Gazebo"
 footprint_radius = 78.0
 hit_box_size = Vector2(170, 170)
 hit_box_offset = Vector2(0, -48)
+build_time_seconds = 15.0
+income_per_minute = 10.0
 
 [node name="Sprite2D" parent="VisualRoot" index="0"]
 position = Vector2(0, -56)

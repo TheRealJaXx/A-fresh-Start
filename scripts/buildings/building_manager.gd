@@ -5,12 +5,15 @@ signal selection_changed(building: BuildingBase)
 signal move_mode_changed(is_moving: bool, building: BuildingBase, is_valid: bool)
 signal move_validity_changed(is_valid: bool)
 signal town_changed
+signal coins_earned(amount: int)
+signal income_rate_changed(total_per_minute: float)
 signal feedback_message(message: String)
 
 const BUILDING_SCENES := {
 	"starter_house": preload("res://scenes/buildings/starter_house.tscn"),
-	"bakery": preload("res://scenes/buildings/bakery.tscn"),
 	"gazebo": preload("res://scenes/buildings/gazebo.tscn"),
+	"bakery": preload("res://scenes/buildings/bakery.tscn"),
+	"market": preload("res://scenes/buildings/market.tscn"),
 }
 
 var _environment: TownEnvironment
@@ -37,6 +40,7 @@ func initialize_town(saved_buildings: Array) -> void:
 
 	if saved_buildings.is_empty():
 		spawn_building("starter_house", WorldConfig.WORLD_CENTER, "starter_house_1")
+		income_rate_changed.emit(get_total_income_per_minute())
 		return
 
 	var spawned_any := false
@@ -52,11 +56,18 @@ func initialize_town(saved_buildings: Array) -> void:
 		)
 		if _environment != null:
 			pos = _environment.clamp_to_playable_bounds(pos, 86.0)
-		if spawn_building(b_type, pos, b_id) != null:
+		var b := spawn_building(b_type, pos, b_id)
+		if b != null:
+			b.restore_construction_state(
+				bool(dict.get("is_under_construction", false)),
+				float(dict.get("build_end_unix", 0.0))
+			)
 			spawned_any = true
 
 	if not spawned_any:
 		spawn_building("starter_house", WorldConfig.WORLD_CENTER, "starter_house_1")
+
+	income_rate_changed.emit(get_total_income_per_minute())
 
 
 func spawn_building(building_type: String, world_pos: Vector2, custom_id: String = "") -> BuildingBase:
@@ -73,8 +84,17 @@ func spawn_building(building_type: String, world_pos: Vector2, custom_id: String
 		instance.building_id = custom_id
 	_buildings_container.add_child(instance)
 	instance.set_world_position(world_pos)
+	_connect_building_signals(instance)
 	_buildings.append(instance)
 	return instance
+
+
+func get_total_income_per_minute() -> float:
+	var total := 0.0
+	for building in _buildings:
+		if is_instance_valid(building) and not building.is_under_construction:
+			total += building.income_per_minute
+	return total
 
 
 func get_primary_building() -> BuildingBase:
@@ -206,16 +226,21 @@ func confirm_move() -> bool:
 	_is_placing_new = false
 
 	if was_new:
+		_connect_building_signals(placed_building)
 		_buildings.append(placed_building)
+		placed_building.start_construction()
 		_selected_building = placed_building
 		placed_building.is_selected = true
 		selection_changed.emit(placed_building)
 
 	placed_building.play_confirm_bounce()
 	move_mode_changed.emit(false, placed_building, true)
+	income_rate_changed.emit(get_total_income_per_minute())
 	town_changed.emit()
+
 	if was_new:
-		feedback_message.emit("Placed %s!" % placed_building.display_name)
+		var dur_text := WorldConfig.format_duration(placed_building.build_time_seconds)
+		feedback_message.emit("Building %s (%s)!" % [placed_building.display_name, dur_text])
 	else:
 		feedback_message.emit("Town saved!")
 	return true
@@ -247,6 +272,23 @@ func serialize_buildings() -> Array:
 		if is_instance_valid(building):
 			result.append(building.to_save_dict())
 	return result
+
+
+func _connect_building_signals(building: BuildingBase) -> void:
+	if not building.construction_completed.is_connected(_on_building_construction_completed):
+		building.construction_completed.connect(_on_building_construction_completed)
+	if not building.income_generated.is_connected(_on_building_income_generated):
+		building.income_generated.connect(_on_building_income_generated)
+
+
+func _on_building_construction_completed(building: BuildingBase) -> void:
+	income_rate_changed.emit(get_total_income_per_minute())
+	town_changed.emit()
+	feedback_message.emit("%s built! (+$%d/min)" % [building.display_name, int(round(building.income_per_minute))])
+
+
+func _on_building_income_generated(amount: int) -> void:
+	coins_earned.emit(amount)
 
 
 func _evaluate_move_validity() -> void:

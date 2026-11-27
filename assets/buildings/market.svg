@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="marketRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A8FE7"/>
+      <stop offset="100%" stop-color="#2B67B8"/>
+    </linearGradient>
+    <linearGradient id="marketWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7E4"/>
+      <stop offset="100%" stop-color="#EDD9B0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="128" cy="214" rx="102" ry="28" fill="#2A5824" opacity="0.25"/>
+
+  <!-- Cobble base -->
+  <rect x="42" y="190" width="172" height="24" rx="10" fill="#CFC8B8" stroke="#736B5E" stroke-width="3.5"/>
+
+  <!-- Main hall -->
+  <rect x="46" y="106" width="164" height="92" rx="10" fill="url(#marketWall)" stroke="#684932" stroke-width="5"/>
+
+  <!-- Twin striped awnings -->
+  <path d="M36 118 L220 118 L214 140 Q200 146 186 140 Q172 146 158 140 Q144 146 130 140 Q116 146 102 140 Q88 146 74 140 Q60 146 42 140 Z" fill="#F29E38" stroke="#7A4414" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 118 L64 140 L82 140 L80 118 Z" fill="#FFFDF5"/>
+  <path d="M100 118 L102 140 L120 140 L118 118 Z" fill="#FFFDF5"/>
+  <path d="M140 118 L142 140 L160 140 L158 118 Z" fill="#FFFDF5"/>
+  <path d="M180 118 L182 140 L200 140 L198 118 Z" fill="#FFFDF5"/>
+
+  <!-- Produce crates -->
+  <rect x="58" y="160" width="42" height="28" rx="4" fill="#9E623C" stroke="#5E351B" stroke-width="3"/>
+  <circle cx="69" cy="158" r="6" fill="#E84F4F"/>
+  <circle cx="80" cy="156" r="6" fill="#63C255"/>
+  <circle cx="90" cy="158" r="6" fill="#FFB838"/>
+
+  <rect x="156" y="160" width="42" height="28" rx="4" fill="#9E623C" stroke="#5E351B" stroke-width="3"/>
+  <circle cx="167" cy="158" r="6" fill="#FFB838"/>
+  <circle cx="178" cy="156" r="6" fill="#FF7597"/>
+  <circle cx="188" cy="158" r="6" fill="#63C255"/>
+
+  <!-- Center arched entrance -->
+  <path d="M110 198 L110 150 A18 18 0 0 1 146 150 L146 198 Z" fill="#8C512B" stroke="#5A331C" stroke-width="4"/>
+  <circle cx="139" cy="176" r="3" fill="#FFE066"/>
+
+  <!-- Blue pitched roof -->
+  <path d="M26 118 L54 54 L202 54 L230 118 Z" fill="url(#marketRoof)" stroke="#1C4680" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="50" y="48" width="156" height="12" rx="6" fill="#1F5094" stroke="#1C4680" stroke-width="3.5"/>
+
+  <!-- Market coin/star emblem -->
+  <circle cx="128" cy="84" r="19" fill="#FFE066" stroke="#8C5D1B" stroke-width="4"/>
+  <text x="128" y="92" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#8C5D1B">$</text>
+</svg>

@@ -1,6 +1,9 @@
 class_name MainGame
 extends Node2D
 
+var _coins := 0
+var _income_per_minute := 0.0
+
 @onready var _environment: TownEnvironment = $TownEnvironment
 @onready var _building_manager: BuildingManager = $BuildingManager
 @onready var _camera: CameraController = $CameraController
@@ -17,6 +20,8 @@ func _ready() -> void:
 	_building_manager.move_mode_changed.connect(_on_move_mode_changed)
 	_building_manager.move_validity_changed.connect(_on_move_validity_changed)
 	_building_manager.town_changed.connect(_save_town_state)
+	_building_manager.coins_earned.connect(_on_coins_earned)
+	_building_manager.income_rate_changed.connect(_on_income_rate_changed)
 	_building_manager.feedback_message.connect(_hud.show_toast)
 
 	_hud.build_selected.connect(_on_build_selected)
@@ -28,6 +33,12 @@ func _ready() -> void:
 	_hud.recenter_requested.connect(_on_recenter_requested)
 
 	_load_town_state()
+
+
+func _process(_delta: float) -> void:
+	var selected := _building_manager.get_selected_building()
+	if selected != null and not _building_manager.is_in_move_mode():
+		_hud.update_selected_building_info(selected)
 
 
 func _notification(what: int) -> void:
@@ -42,13 +53,27 @@ func _notification(what: int) -> void:
 func _load_town_state() -> void:
 	var saved := _save_manager.load_town()
 	if saved.is_empty():
+		_coins = 0
 		_building_manager.initialize_town([])
 		_camera.restore_camera_state(WorldConfig.WORLD_CENTER, WorldConfig.DEFAULT_ZOOM)
+		_income_per_minute = _building_manager.get_total_income_per_minute()
+		_hud.set_money(_coins, _income_per_minute)
 		_save_town_state()
 		return
 
+	_coins = int(saved.get("coins", 0))
 	var saved_buildings: Array = saved.get("buildings", [])
 	_building_manager.initialize_town(saved_buildings)
+	_income_per_minute = _building_manager.get_total_income_per_minute()
+
+	var saved_unix := float(saved.get("saved_unix", 0.0))
+	if saved_unix > 0.0 and _income_per_minute > 0.0:
+		var elapsed := clampf(Time.get_unix_time_from_system() - saved_unix, 0.0, WorldConfig.MAX_BUILD_TIME_SEC)
+		var offline_earned := int(floor(_income_per_minute * (elapsed / 60.0)))
+		if offline_earned > 0:
+			_coins += offline_earned
+
+	_hud.set_money(_coins, _income_per_minute)
 
 	var cam_data: Dictionary = saved.get("camera", {})
 	if not cam_data.is_empty():
@@ -71,15 +96,28 @@ func _save_town_state() -> void:
 	_save_manager.save_town(
 		buildings_data,
 		_camera.get_target_position(),
-		_camera.get_target_zoom()
+		_camera.get_target_zoom(),
+		_coins
 	)
+
+
+func _on_coins_earned(amount: int) -> void:
+	if amount <= 0:
+		return
+	_coins += amount
+	_hud.set_money(_coins, _income_per_minute)
+
+
+func _on_income_rate_changed(total_per_minute: float) -> void:
+	_income_per_minute = total_per_minute
+	_hud.set_money(_coins, _income_per_minute)
 
 
 func _on_selection_changed(building: BuildingBase) -> void:
 	if building == null:
 		_hud.show_idle()
 	else:
-		_hud.show_selected(building.display_name)
+		_hud.show_selected(building)
 
 
 func _on_build_selected(building_type: String) -> void:
@@ -90,7 +128,7 @@ func _on_move_mode_changed(is_moving: bool, building: BuildingBase, is_valid: bo
 	if is_moving and building != null:
 		_hud.show_move_mode(building.display_name, is_valid, _building_manager.is_placing_new())
 	elif building != null and building.is_selected:
-		_hud.show_selected(building.display_name)
+		_hud.show_selected(building)
 	else:
 		_hud.show_idle()
 
