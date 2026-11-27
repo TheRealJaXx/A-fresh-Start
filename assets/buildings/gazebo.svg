@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="gazeboRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87D468"/>
+      <stop offset="100%" stop-color="#4A9B4A"/>
+    </linearGradient>
+    <linearGradient id="stoneFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFE9DB"/>
+      <stop offset="100%" stop-color="#D2C9B6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="128" cy="212" rx="88" ry="26" fill="#2A5824" opacity="0.24"/>
+
+  <!-- Round stone pavilion base -->
+  <ellipse cx="128" cy="192" rx="82" ry="26" fill="#B5AC99" stroke="#6B6253" stroke-width="4"/>
+  <ellipse cx="128" cy="184" rx="78" ry="23" fill="url(#stoneFloor)" stroke="#7A7162" stroke-width="3"/>
+
+  <!-- Back wooden railing & bench -->
+  <path d="M74 176 Q128 158 182 176" fill="none" stroke="#9E653E" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Gazebo pillars -->
+  <rect x="66" y="114" width="12" height="66" rx="4" fill="#FFF7E6" stroke="#684932" stroke-width="3.5"/>
+  <rect x="178" y="114" width="12" height="66" rx="4" fill="#FFF7E6" stroke="#684932" stroke-width="3.5"/>
+  <rect x="102" y="122" width="11" height="72" rx="4" fill="#FFF7E6" stroke="#684932" stroke-width="3.5"/>
+  <rect x="143" y="122" width="11" height="72" rx="4" fill="#FFF7E6" stroke="#684932" stroke-width="3.5"/>
+
+  <!-- Front decorative railings (with center opening) -->
+  <rect x="66" y="160" width="38" height="10" rx="3" fill="#B77548" stroke="#684932" stroke-width="3"/>
+  <rect x="152" y="160" width="38" height="10" rx="3" fill="#B77548" stroke="#684932" stroke-width="3"/>
+
+  <!-- Flower garlands on eaves -->
+  <circle cx="80" cy="126" r="7" fill="#5CB85C" stroke="#2D6930" stroke-width="2"/>
+  <circle cx="80" cy="126" r="3.5" fill="#FF7597"/>
+  <circle cx="128" cy="128" r="8" fill="#5CB85C" stroke="#2D6930" stroke-width="2"/>
+  <circle cx="128" cy="128" r="4" fill="#FFE066"/>
+  <circle cx="176" cy="126" r="7" fill="#5CB85C" stroke="#2D6930" stroke-width="2"/>
+  <circle cx="176" cy="126" r="3.5" fill="#FF7597"/>
+
+  <!-- Octagonal pitched roof -->
+  <path d="M36 122 L128 52 L220 122 Q128 134 36 122 Z" fill="url(#gazeboRoof)" stroke="#2C6931" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M84 124 L128 52 L172 124" fill="#70C55C" opacity="0.55" stroke="#2C6931" stroke-width="3"/>
+  <!-- Roof highlight lines -->
+  <line x1="76" y1="100" x2="112" y2="72" stroke="#B7F094" stroke-width="4" stroke-linecap="round"/>
+  <line x1="180" y1="100" x2="144" y2="72" stroke="#B7F094" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Finial spire -->
+  <circle cx="128" cy="48" r="8" fill="#FFE066" stroke="#8C5D1B" stroke-width="3.5"/>
+</svg>

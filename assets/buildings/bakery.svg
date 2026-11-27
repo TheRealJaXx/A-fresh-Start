@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bakeryRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5AC4A8"/>
+      <stop offset="100%" stop-color="#36967D"/>
+    </linearGradient>
+    <linearGradient id="bakeryWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF2C6"/>
+      <stop offset="100%" stop-color="#F2D794"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="128" cy="214" rx="96" ry="26" fill="#2A5824" opacity="0.24"/>
+
+  <!-- Stone patio step -->
+  <rect x="64" y="194" width="128" height="22" rx="10" fill="#DCD6C8" stroke="#7A7367" stroke-width="3.5"/>
+
+  <!-- Bakery walls -->
+  <rect x="44" y="114" width="168" height="88" rx="12" fill="url(#bakeryWall)" stroke="#684932" stroke-width="5"/>
+  <!-- Stone trim -->
+  <rect x="44" y="182" width="168" height="20" rx="6" fill="#C4B9A5" stroke="#684932" stroke-width="4"/>
+
+  <!-- Display window (left) -->
+  <rect x="62" y="138" width="46" height="36" rx="6" fill="#9EE7FF" stroke="#684932" stroke-width="4"/>
+  <!-- Little pastry display inside window -->
+  <ellipse cx="76" cy="166" rx="7" ry="4" fill="#E3974F"/>
+  <ellipse cx="93" cy="166" rx="7" ry="4" fill="#D97A42"/>
+
+  <!-- Bakery door (right-center) -->
+  <path d="M126 198 L126 150 A16 16 0 0 1 158 150 L158 198 Z" fill="#A66138" stroke="#5A331C" stroke-width="4"/>
+  <rect x="132" y="152" width="20" height="16" rx="3" fill="#9EE7FF" stroke="#5A331C" stroke-width="2.5"/>
+  <circle cx="151" cy="176" r="3" fill="#FFE066"/>
+
+  <!-- Side flower pot -->
+  <rect x="172" y="164" width="24" height="20" rx="4" fill="#C96444" stroke="#684932" stroke-width="3"/>
+  <circle cx="179" cy="158" r="6" fill="#5CB85C"/>
+  <circle cx="189" cy="158" r="6" fill="#5CB85C"/>
+  <circle cx="184" cy="153" r="5" fill="#FF7597"/>
+
+  <!-- Striped shop awning -->
+  <path d="M36 122 L220 122 L212 142 Q200 148 188 142 Q176 148 164 142 Q152 148 140 142 Q128 148 116 142 Q104 148 92 142 Q80 148 68 142 Q56 148 44 142 Z" fill="#FF7B5C" stroke="#6E281D" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M62 122 L66 142 L84 142 L82 122 Z" fill="#FFFDF5"/>
+  <path d="M104 122 L106 142 L124 142 L122 122 Z" fill="#FFFDF5"/>
+  <path d="M146 122 L148 142 L166 142 L164 122 Z" fill="#FFFDF5"/>
+  <path d="M188 122 L190 142 L206 142 L204 122 Z" fill="#FFFDF5"/>
+
+  <!-- Mint pitched roof -->
+  <path d="M30 122 L56 60 L200 60 L226 122 Z" fill="url(#bakeryRoof)" stroke="#246352" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="52" y="54" width="152" height="12" rx="6" fill="#2B7A65" stroke="#246352" stroke-width="3.5"/>
+
+  <!-- Croissant / Bakery signboard on roof -->
+  <rect x="92" y="72" width="72" height="32" rx="9" fill="#FFF7E2" stroke="#684932" stroke-width="4"/>
+  <path d="M110 92 Q128 76 146 92 Q128 98 110 92 Z" fill="#E89A3C" stroke="#8C4E1B" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="128" cy="88" r="4" fill="#F7BE68"/>
+</svg>

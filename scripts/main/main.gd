@@ -19,6 +19,8 @@ func _ready() -> void:
 	_building_manager.town_changed.connect(_save_town_state)
 	_building_manager.feedback_message.connect(_hud.show_toast)
 
+	_hud.setup_build_catalog(BuildingManager.BUILDABLE_CATALOG)
+	_hud.build_selected.connect(_on_build_selected)
 	_hud.move_requested.connect(_building_manager.start_moving_selected)
 	_hud.confirm_requested.connect(_building_manager.confirm_move)
 	_hud.cancel_requested.connect(_building_manager.cancel_move)
@@ -81,9 +83,13 @@ func _on_selection_changed(building: BuildingBase) -> void:
 		_hud.show_selected(building.display_name)
 
 
+func _on_build_selected(building_type: String) -> void:
+	_building_manager.start_placing_new(building_type, _camera.get_target_position())
+
+
 func _on_move_mode_changed(is_moving: bool, building: BuildingBase, is_valid: bool) -> void:
 	if is_moving and building != null:
-		_hud.show_move_mode(building.display_name, is_valid)
+		_hud.show_move_mode(building.display_name, is_valid, _building_manager.is_placing_new())
 	elif building != null and building.is_selected:
 		_hud.show_selected(building.display_name)
 	else:

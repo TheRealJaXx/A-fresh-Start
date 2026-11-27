@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/building_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/buildings/bakery.svg" id="2_bakery_tex"]
+
+[node name="Bakery" instance=ExtResource("1_base")]
+building_type = "bakery"
+display_name = "Cozy Bakery"
+footprint_radius = 86.0
+hit_box_size = Vector2(188, 176)
+hit_box_offset = Vector2(0, -48)
+
+[node name="Sprite2D" parent="VisualRoot" index="0"]
+position = Vector2(0, -56)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("2_bakery_tex")

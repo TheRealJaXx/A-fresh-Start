@@ -123,7 +123,7 @@ func _update_visual_state() -> void:
 		return
 	if is_moving:
 		_sprite.position = _base_sprite_pos + Vector2(0.0, -12.0)
-		_sprite.modulate = Color(0.88, 1.0, 0.90, 0.88) if is_placement_valid else Color(1.0, 0.62, 0.60, 0.88)
+		_sprite.modulate = Color(0.86, 1.0, 0.90, 0.72) if is_placement_valid else Color(1.0, 0.58, 0.56, 0.72)
 	else:
 		_sprite.position = _base_sprite_pos
 		_sprite.modulate = Color.WHITE

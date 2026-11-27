@@ -21,7 +21,7 @@ mouse_filter = 2
 [node name="TopLeftCard" type="PanelContainer" parent="SafeMargin/RootControl"]
 layout_mode = 1
 anchors_preset = 0
-offset_right = 330.0
+offset_right = 340.0
 offset_bottom = 78.0
 mouse_filter = 0
 
@@ -39,7 +39,7 @@ text = "Fresh Start"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.36, 0.42, 0.34, 1)
 theme_override_font_sizes/font_size = 14
-text = "Drag to explore • Tap the house to select"
+text = "Drag to explore • Tap a building or Build"
 
 [node name="TopRightControls" type="HBoxContainer" parent="SafeMargin/RootControl"]
 layout_mode = 1
@@ -90,66 +90,105 @@ text = "Town saved!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BottomDock" type="HBoxContainer" parent="SafeMargin/RootControl"]
+[node name="BottomDock" type="VBoxContainer" parent="SafeMargin/RootControl"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -240.0
-offset_top = -84.0
-offset_right = 240.0
+offset_left = -260.0
+offset_top = -220.0
+offset_right = 260.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 2
+mouse_filter = 2
+
+[node name="BuildMenuPanel" type="PanelContainer" parent="SafeMargin/RootControl/BottomDock"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 0
+
+[node name="BuildMenuVBox" type="VBoxContainer" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BuildMenuHeader" type="Label" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20, 0.30, 0.22, 1)
+theme_override_font_sizes/font_size = 15
+text = "Choose a building to place"
+horizontal_alignment = 1
+
+[node name="BuildMenuItems" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BottomActionRow" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock"]
+layout_mode = 2
+theme_override_constants/separation = 12
 alignment = 1
 mouse_filter = 2
 
-[node name="SelectionBar" type="PanelContainer" parent="SafeMargin/RootControl/BottomDock"]
+[node name="BuildBar" type="PanelContainer" parent="SafeMargin/RootControl/BottomDock/BottomActionRow"]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="BuildButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/BuildBar"]
+custom_minimum_size = Vector2(138, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "+ Build"
+
+[node name="SelectionBar" type="PanelContainer" parent="SafeMargin/RootControl/BottomDock/BottomActionRow"]
 visible = false
 layout_mode = 2
 mouse_filter = 0
 
-[node name="HBox" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/SelectionBar"]
+[node name="HBox" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar"]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="BuildingNameLabel" type="Label" parent="SafeMargin/RootControl/BottomDock/SelectionBar/HBox"]
+[node name="BuildingNameLabel" type="Label" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar/HBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.16, 0.25, 0.18, 1)
 theme_override_font_sizes/font_size = 18
 text = "Starter Cottage"
 vertical_alignment = 1
 
-[node name="MoveButton" type="Button" parent="SafeMargin/RootControl/BottomDock/SelectionBar/HBox"]
+[node name="MoveButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar/HBox"]
 custom_minimum_size = Vector2(124, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Move"
 
-[node name="PlacementBar" type="PanelContainer" parent="SafeMargin/RootControl/BottomDock"]
+[node name="PlacementBar" type="PanelContainer" parent="SafeMargin/RootControl/BottomDock/BottomActionRow"]
 visible = false
 layout_mode = 2
 mouse_filter = 0
 
-[node name="HBox" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/PlacementBar"]
+[node name="HBox" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/PlacementBar"]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="StatusLabel" type="Label" parent="SafeMargin/RootControl/BottomDock/PlacementBar/HBox"]
+[node name="StatusLabel" type="Label" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/PlacementBar/HBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.14, 0.5, 0.25, 1)
 theme_override_font_sizes/font_size = 16
 text = "Ready to place"
 vertical_alignment = 1
 
-[node name="CancelButton" type="Button" parent="SafeMargin/RootControl/BottomDock/PlacementBar/HBox"]
+[node name="CancelButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/PlacementBar/HBox"]
 custom_minimum_size = Vector2(116, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Cancel"
 
-[node name="ConfirmButton" type="Button" parent="SafeMargin/RootControl/BottomDock/PlacementBar/HBox"]
+[node name="ConfirmButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/PlacementBar/HBox"]
 custom_minimum_size = Vector2(128, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
