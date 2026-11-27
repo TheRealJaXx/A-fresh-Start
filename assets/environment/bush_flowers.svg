@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 96" width="112" height="96">
+  <ellipse cx="56" cy="78" rx="40" ry="12" fill="#2A5824" opacity="0.2"/>
+  <circle cx="34" cy="54" r="24" fill="#409646" stroke="#28632E" stroke-width="4"/>
+  <circle cx="78" cy="54" r="24" fill="#409646" stroke="#28632E" stroke-width="4"/>
+  <circle cx="56" cy="42" r="28" fill="#56B856" stroke="#28632E" stroke-width="4"/>
+  <circle cx="48" cy="34" r="16" fill="#77D469"/>
+  <circle cx="74" cy="48" r="12" fill="#77D469"/>
+  <!-- Blossoms -->
+  <circle cx="36" cy="48" r="6" fill="#FF7C9E"/>
+  <circle cx="36" cy="48" r="2.2" fill="#FFE66D"/>
+  <circle cx="62" cy="30" r="6.5" fill="#FFE66D"/>
+  <circle cx="62" cy="30" r="2.2" fill="#FF8C42"/>
+  <circle cx="78" cy="54" r="5.5" fill="#FFF7E0"/>
+  <circle cx="78" cy="54" r="2" fill="#FFE66D"/>
+  <circle cx="54" cy="58" r="5.5" fill="#FF7C9E"/>
+  <circle cx="54" cy="58" r="2" fill="#FFE66D"/>
+</svg>

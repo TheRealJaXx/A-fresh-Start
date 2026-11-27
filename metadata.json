@@ -1,0 +1,6 @@
+{
+  "name": "Fresh Start",
+  "description": "A relaxing, colourful 2D town-building game built with Godot 4.x and GDScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" width="160" height="220">
+  <!-- Ground shadow -->
+  <ellipse cx="80" cy="198" rx="44" ry="15" fill="#2A5824" opacity="0.24"/>
+  <!-- Trunk -->
+  <rect x="68" y="156" width="24" height="42" rx="6" fill="#7F5134" stroke="#52311C" stroke-width="4"/>
+  <!-- Bottom pine tier -->
+  <path d="M80 86 L136 164 Q80 178 24 164 Z" fill="#2E7D4F" stroke="#1E5434" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M80 90 L124 156 Q80 164 56 154 Z" fill="#3C9961" opacity="0.7"/>
+  <!-- Middle pine tier -->
+  <path d="M80 50 L124 122 Q80 134 36 122 Z" fill="#37935B" stroke="#1E5434" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M80 54 L112 114 Q80 120 62 112 Z" fill="#4BB271" opacity="0.7"/>
+  <!-- Top pine tier -->
+  <path d="M80 18 L112 80 Q80 90 48 80 Z" fill="#4BB271" stroke="#1E5434" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M80 22 L102 72 Q80 78 68 72 Z" fill="#68CA85" opacity="0.75"/>
+</svg>

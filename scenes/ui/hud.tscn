@@ -1,0 +1,156 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RootControl" type="Control" parent="SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopLeftCard" type="PanelContainer" parent="SafeMargin/RootControl"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 330.0
+offset_bottom = 78.0
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/RootControl/TopLeftCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/RootControl/TopLeftCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.25, 0.18, 1)
+theme_override_font_sizes/font_size = 22
+text = "Fresh Start"
+
+[node name="HintLabel" type="Label" parent="SafeMargin/RootControl/TopLeftCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.42, 0.34, 1)
+theme_override_font_sizes/font_size = 14
+text = "Drag to explore • Tap the house to select"
+
+[node name="TopRightControls" type="HBoxContainer" parent="SafeMargin/RootControl"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -224.0
+offset_bottom = 56.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="ZoomOutButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "−"
+
+[node name="CenterButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Center"
+
+[node name="ZoomInButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "+"
+
+[node name="ToastPanel" type="PanelContainer" parent="SafeMargin/RootControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 12.0
+offset_right = 190.0
+offset_bottom = 56.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="ToastLabel" type="Label" parent="SafeMargin/RootControl/ToastPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.98, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "Town saved!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomDock" type="HBoxContainer" parent="SafeMargin/RootControl"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -84.0
+offset_right = 240.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+mouse_filter = 2
+
+[node name="SelectionBar" type="PanelContainer" parent="SafeMargin/RootControl/BottomDock"]
+visible = false
+layout_mode = 2
+mouse_filter = 0
+
+[node name="HBox" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/SelectionBar"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="BuildingNameLabel" type="Label" parent="SafeMargin/RootControl/BottomDock/SelectionBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.25, 0.18, 1)
+theme_override_font_sizes/font_size = 18
+text = "Starter Cottage"
+vertical_alignment = 1
+
+[node name="MoveButton" type="Button" parent="SafeMargin/RootControl/BottomDock/SelectionBar/HBox"]
+custom_minimum_size = Vector2(124, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Move"
+
+[node name="PlacementBar" type="PanelContainer" parent="SafeMargin/RootControl/BottomDock"]
+visible = false
+layout_mode = 2
+mouse_filter = 0
+
+[node name="HBox" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/PlacementBar"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="StatusLabel" type="Label" parent="SafeMargin/RootControl/BottomDock/PlacementBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.5, 0.25, 1)
+theme_override_font_sizes/font_size = 16
+text = "Ready to place"
+vertical_alignment = 1
+
+[node name="CancelButton" type="Button" parent="SafeMargin/RootControl/BottomDock/PlacementBar/HBox"]
+custom_minimum_size = Vector2(116, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Cancel"
+
+[node name="ConfirmButton" type="Button" parent="SafeMargin/RootControl/BottomDock/PlacementBar/HBox"]
+custom_minimum_size = Vector2(128, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Confirm"

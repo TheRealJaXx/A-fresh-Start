@@ -1,0 +1,26 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/environment/town_environment.tscn" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/building_manager.tscn" id="3_bmgr"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_controller.tscn" id="4_cam"]
+[ext_resource type="Script" path="res://scripts/input/input_handler.gd" id="5_input"]
+[ext_resource type="Script" path="res://scripts/save/save_manager.gd" id="6_save"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+
+[node name="MainGame" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="TownEnvironment" parent="." instance=ExtResource("2_env")]
+
+[node name="BuildingManager" parent="." instance=ExtResource("3_bmgr")]
+
+[node name="CameraController" parent="." instance=ExtResource("4_cam")]
+
+[node name="InputHandler" type="Node" parent="."]
+script = ExtResource("5_input")
+
+[node name="SaveManager" type="Node" parent="."]
+script = ExtResource("6_save")
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]

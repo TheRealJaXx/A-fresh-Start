@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76D2F7"/>
+      <stop offset="100%" stop-color="#B9EDFF"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FD35A"/>
+      <stop offset="100%" stop-color="#53A842"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2724E"/>
+      <stop offset="100%" stop-color="#D44E32"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="54" fill="url(#sky)"/>
+  <circle cx="202" cy="58" r="24" fill="#FFE67A"/>
+  <circle cx="202" cy="58" r="32" fill="#FFE67A" opacity="0.28"/>
+  <path d="M0 172 Q70 142 138 164 T256 154 L256 256 L0 256 Z" fill="url(#hill)"/>
+  <ellipse cx="128" cy="198" rx="68" ry="18" fill="#3B8230" opacity="0.32"/>
+  <!-- Chimney -->
+  <rect x="156" y="74" width="22" height="36" rx="4" fill="#B84B39" stroke="#7A2D21" stroke-width="4"/>
+  <rect x="152" y="70" width="30" height="9" rx="4" fill="#8C3628"/>
+  <!-- Walls -->
+  <rect x="68" y="126" width="120" height="72" rx="10" fill="#FFF4DF" stroke="#6E4E37" stroke-width="5"/>
+  <rect x="68" y="182" width="120" height="16" rx="4" fill="#B9B1A4" stroke="#6E4E37" stroke-width="4"/>
+  <!-- Roof -->
+  <path d="M46 134 L128 68 L210 134 Z" fill="url(#roofGrad)" stroke="#7A2D21" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M56 132 L128 74 L200 132" fill="none" stroke="#FF9C7D" stroke-width="4" stroke-linecap="round"/>
+  <!-- Door -->
+  <path d="M112 194 L112 156 A16 16 0 0 1 144 156 L144 194 Z" fill="#9E5E36" stroke="#5E351B" stroke-width="4"/>
+  <circle cx="136" cy="174" r="3.5" fill="#F8D26A"/>
+  <!-- Windows -->
+  <rect x="80" y="146" width="22" height="22" rx="5" fill="#89D6F7" stroke="#6E4E37" stroke-width="3.5"/>
+  <rect x="154" y="146" width="22" height="22" rx="5" fill="#89D6F7" stroke="#6E4E37" stroke-width="3.5"/>
+</svg>

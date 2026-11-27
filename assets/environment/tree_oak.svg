@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 220" width="192" height="220">
+  <!-- Ground shadow -->
+  <ellipse cx="96" cy="196" rx="54" ry="18" fill="#2A5824" opacity="0.24"/>
+  <!-- Trunk -->
+  <path d="M80 194 Q85 156 82 128 L110 128 Q107 156 112 194 Z" fill="#8C5939" stroke="#59351E" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M90 144 Q96 164 92 188" fill="none" stroke="#A66E49" stroke-width="4" stroke-linecap="round"/>
+  <!-- Canopy shadow layer -->
+  <circle cx="96" cy="94" r="58" fill="#3B8E44" stroke="#28632E" stroke-width="5"/>
+  <circle cx="56" cy="108" r="36" fill="#3B8E44" stroke="#28632E" stroke-width="5"/>
+  <circle cx="136" cy="108" r="36" fill="#3B8E44" stroke="#28632E" stroke-width="5"/>
+  <!-- Canopy mid layer -->
+  <circle cx="96" cy="84" r="52" fill="#54B255"/>
+  <circle cx="58" cy="100" r="30" fill="#54B255"/>
+  <circle cx="134" cy="100" r="30" fill="#54B255"/>
+  <!-- Sunlit canopy puffs -->
+  <circle cx="82" cy="64" r="28" fill="#78CF63"/>
+  <circle cx="116" cy="72" r="22" fill="#78CF63"/>
+  <circle cx="60" cy="90" r="16" fill="#78CF63"/>
+  <!-- Cute leaf highlight arcs -->
+  <path d="M68 50 Q84 42 100 50" fill="none" stroke="#9EE87E" stroke-width="5" stroke-linecap="round"/>
+</svg>
