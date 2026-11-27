@@ -13,6 +13,8 @@ const COLOR_GRASS_BORDER := Color(0.322, 0.627, 0.286, 1.0)
 const COLOR_PATH_OUTLINE := Color(0.706, 0.569, 0.404, 1.0)
 const COLOR_PATH_FILL := Color(0.898, 0.808, 0.635, 1.0)
 const COLOR_PATH_HIGHLIGHT := Color(0.953, 0.882, 0.729, 0.75)
+const POND_CENTER := Vector2(2360.0, 1220.0)
+const POND_RADIUS := 165.0
 
 var _obstacles: Array[Dictionary] = []
 var _sway_props: Array[Dictionary] = []
@@ -29,7 +31,9 @@ var _sway_time := 0.0
 func _ready() -> void:
 	_build_meadow_details()
 	_build_paths()
+	_register_pond_obstacle()
 	_spawn_natural_decorations()
+	_add_ambience_overlay()
 	queue_redraw()
 
 
@@ -71,6 +75,8 @@ func _draw() -> void:
 
 	for stone in _stepping_stones:
 		draw_circle(stone["pos"], stone["radius"], stone["color"])
+
+	_draw_meadow_pond()
 
 	# Tiny meadow grass tufts
 	for tuft_pos in _grass_tufts:
@@ -319,3 +325,45 @@ func _add_prop(prop_type: String, world_pos: Vector2, prop_scale: float) -> void
 			"phase": world_pos.x * 0.01 + world_pos.y * 0.007,
 			"amp": sway_amp,
 		})
+
+
+func _register_pond_obstacle() -> void:
+	_obstacles.append({
+		"position": POND_CENTER,
+		"radius": POND_RADIUS,
+	})
+
+
+func _add_ambience_overlay() -> void:
+	var ambience := MeadowAmbience.new()
+	ambience.pond_center = POND_CENTER
+	add_child(ambience)
+
+
+func _draw_meadow_pond() -> void:
+	# Soft sandy/stone shore bank
+	draw_circle(POND_CENTER, 152.0, Color(0.84, 0.77, 0.62, 1.0))
+	draw_circle(POND_CENTER + Vector2(68.0, 26.0), 96.0, Color(0.84, 0.77, 0.62, 1.0))
+	# Deep pond rim
+	draw_circle(POND_CENTER, 136.0, Color(0.24, 0.63, 0.76, 1.0))
+	draw_circle(POND_CENTER + Vector2(68.0, 26.0), 82.0, Color(0.24, 0.63, 0.76, 1.0))
+	# Main sunlit turquoise water
+	draw_circle(POND_CENTER, 126.0, Color(0.36, 0.78, 0.90, 1.0))
+	draw_circle(POND_CENTER + Vector2(68.0, 26.0), 74.0, Color(0.36, 0.78, 0.90, 1.0))
+	# Sunlit reflection
+	draw_circle(POND_CENTER + Vector2(-24.0, -28.0), 58.0, Color(0.56, 0.89, 0.97, 0.45))
+
+	# Lily pads & lotus blossoms
+	var pads := [
+		POND_CENTER + Vector2(-58.0, 32.0),
+		POND_CENTER + Vector2(36.0, -48.0),
+		POND_CENTER + Vector2(88.0, 38.0),
+	]
+	for i in range(pads.size()):
+		var p: Vector2 = pads[i]
+		draw_circle(p, 16.0, Color(0.34, 0.72, 0.36, 1.0))
+		draw_arc(p, 16.0, 0.0, TAU, 24, Color(0.20, 0.48, 0.24, 1.0), 2.5, true)
+		if i != 1:
+			draw_circle(p + Vector2(2.0, -2.0), 6.0, Color(1.0, 0.64, 0.78, 1.0))
+			draw_circle(p + Vector2(2.0, -2.0), 2.5, Color(1.0, 0.88, 0.42, 1.0))
+

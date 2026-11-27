@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/building_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/buildings/clocktower.svg" id="2_tower_tex"]
+
+[node name="Clocktower" instance=ExtResource("1_base")]
+building_type = "clocktower"
+display_name = "Grand Clocktower"
+footprint_radius = 88.0
+hit_box_size = Vector2(176, 198)
+hit_box_offset = Vector2(0, -64)
+build_time_seconds = 7200.0
+income_per_minute = 320.0
+build_cost = 950
+
+[node name="Sprite2D" parent="VisualRoot" index="0"]
+position = Vector2(0, -66)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("2_tower_tex")

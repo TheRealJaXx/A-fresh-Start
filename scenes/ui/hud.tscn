@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
 [ext_resource type="Texture2D" path="res://assets/buildings/gazebo.svg" id="2_gazebo_icon"]
 [ext_resource type="Texture2D" path="res://assets/buildings/bakery.svg" id="3_bakery_icon"]
 [ext_resource type="Texture2D" path="res://assets/buildings/market.svg" id="4_market_icon"]
+[ext_resource type="Texture2D" path="res://assets/buildings/cafe.svg" id="5_cafe_icon"]
+[ext_resource type="Texture2D" path="res://assets/buildings/clocktower.svg" id="6_tower_icon"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -24,7 +26,7 @@ mouse_filter = 2
 [node name="TopLeftRow" type="HBoxContainer" parent="SafeMargin/RootControl"]
 layout_mode = 1
 anchors_preset = 0
-offset_right = 540.0
+offset_right = 560.0
 offset_bottom = 82.0
 theme_override_constants/separation = 12
 mouse_filter = 2
@@ -62,7 +64,7 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.64, 0.43, 0.06, 1)
 theme_override_font_sizes/font_size = 21
-text = "$0"
+text = "$30"
 
 [node name="IncomeRateLabel" type="Label" parent="SafeMargin/RootControl/TopLeftRow/CoinCard/CoinVBox"]
 layout_mode = 2
@@ -75,10 +77,16 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -224.0
+offset_left = -318.0
 offset_bottom = 56.0
 grow_horizontal = 0
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
+
+[node name="SoundButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
+custom_minimum_size = Vector2(86, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "SFX On"
 
 [node name="ZoomOutButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
 custom_minimum_size = Vector2(54, 54)
@@ -87,7 +95,7 @@ theme_override_font_sizes/font_size = 24
 text = "−"
 
 [node name="CenterButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
-custom_minimum_size = Vector2(92, 54)
+custom_minimum_size = Vector2(86, 54)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Center"
@@ -104,9 +112,9 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -200.0
+offset_left = -210.0
 offset_top = 12.0
-offset_right = 200.0
+offset_right = 210.0
 offset_bottom = 56.0
 grow_horizontal = 2
 mouse_filter = 2
@@ -126,9 +134,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -300.0
-offset_top = -255.0
-offset_right = 300.0
+offset_left = -330.0
+offset_top = -270.0
+offset_right = 330.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 10
@@ -149,46 +157,76 @@ theme_override_constants/separation = 8
 layout_mode = 2
 theme_override_colors/font_color = Color(0.20, 0.30, 0.22, 1)
 theme_override_font_sizes/font_size = 15
-text = "Choose a building to place (max build time: 2h)"
+text = "Swipe & choose a building to place (max build: 2h)"
 horizontal_alignment = 1
 
-[node name="BuildMenuItems" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox"]
+[node name="BuildMenuScroll" type="ScrollContainer" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox"]
+custom_minimum_size = Vector2(610, 122)
+layout_mode = 2
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 0
+
+[node name="BuildMenuItems" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="GazeboButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuItems"]
-custom_minimum_size = Vector2(174, 108)
+[node name="GazeboButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
+custom_minimum_size = Vector2(168, 112)
 layout_mode = 2
-theme_override_constants/icon_max_width = 46
-theme_override_font_sizes/font_size = 14
+theme_override_constants/icon_max_width = 44
+theme_override_font_sizes/font_size = 13
 text = "Garden Gazebo
-15s • +$10/min"
+$15 • 15s • +$10/m"
 icon = ExtResource("2_gazebo_icon")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="BakeryButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuItems"]
-custom_minimum_size = Vector2(174, 108)
+[node name="BakeryButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
+custom_minimum_size = Vector2(168, 112)
 layout_mode = 2
-theme_override_constants/icon_max_width = 46
-theme_override_font_sizes/font_size = 14
+theme_override_constants/icon_max_width = 44
+theme_override_font_sizes/font_size = 13
 text = "Cozy Bakery
-45s • +$24/min"
+$45 • 45s • +$24/m"
 icon = ExtResource("3_bakery_icon")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="MarketButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuItems"]
-custom_minimum_size = Vector2(174, 108)
+[node name="MarketButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
+custom_minimum_size = Vector2(168, 112)
 layout_mode = 2
-theme_override_constants/icon_max_width = 46
-theme_override_font_sizes/font_size = 14
+theme_override_constants/icon_max_width = 44
+theme_override_font_sizes/font_size = 13
 text = "Town Market
-2m • +$55/min"
+$120 • 2m • +$55/m"
 icon = ExtResource("4_market_icon")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="CafeButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
+custom_minimum_size = Vector2(168, 112)
+layout_mode = 2
+theme_override_constants/icon_max_width = 44
+theme_override_font_sizes/font_size = 13
+text = "Sunny Cafe
+$280 • 8m • +$115/m"
+icon = ExtResource("5_cafe_icon")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="ClocktowerButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
+custom_minimum_size = Vector2(174, 112)
+layout_mode = 2
+theme_override_constants/icon_max_width = 44
+theme_override_font_sizes/font_size = 13
+text = "Grand Clocktower
+$950 • 2h • +$320/m"
+icon = ExtResource("6_tower_icon")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
@@ -216,7 +254,7 @@ mouse_filter = 0
 
 [node name="HBox" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 12
 
 [node name="BuildingNameLabel" type="Label" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar/HBox"]
 layout_mode = 2
@@ -226,10 +264,16 @@ text = "Starter Cottage • +$6/min"
 vertical_alignment = 1
 
 [node name="MoveButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar/HBox"]
-custom_minimum_size = Vector2(124, 52)
+custom_minimum_size = Vector2(110, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 text = "Move"
+
+[node name="RemoveButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar/HBox"]
+custom_minimum_size = Vector2(112, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Remove"
 
 [node name="PlacementBar" type="PanelContainer" parent="SafeMargin/RootControl/BottomDock/BottomActionRow"]
 visible = false

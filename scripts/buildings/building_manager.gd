@@ -6,6 +6,10 @@ signal move_mode_changed(is_moving: bool, building: BuildingBase, is_valid: bool
 signal move_validity_changed(is_valid: bool)
 signal town_changed
 signal coins_earned(amount: int)
+signal building_purchased(cost: int)
+signal building_refunded(refund: int)
+signal action_blocked
+signal construction_finished_chime
 signal income_rate_changed(total_per_minute: float)
 signal feedback_message(message: String)
 
@@ -14,6 +18,17 @@ const BUILDING_SCENES := {
 	"gazebo": preload("res://scenes/buildings/gazebo.tscn"),
 	"bakery": preload("res://scenes/buildings/bakery.tscn"),
 	"market": preload("res://scenes/buildings/market.tscn"),
+	"cafe": preload("res://scenes/buildings/cafe.tscn"),
+	"clocktower": preload("res://scenes/buildings/clocktower.tscn"),
+}
+
+const BUILDING_COSTS := {
+	"starter_house": 0,
+	"gazebo": 15,
+	"bakery": 45,
+	"market": 120,
+	"cafe": 280,
+	"clocktower": 950,
 }
 
 var _environment: TownEnvironment
@@ -87,6 +102,10 @@ func spawn_building(building_type: String, world_pos: Vector2, custom_id: String
 	_connect_building_signals(instance)
 	_buildings.append(instance)
 	return instance
+
+
+func get_building_cost(building_type: String) -> int:
+	return int(BUILDING_COSTS.get(building_type, 0))
 
 
 func get_total_income_per_minute() -> float:
@@ -208,6 +227,28 @@ func move_preview_to(world_pos: Vector2) -> void:
 	_evaluate_move_validity()
 
 
+func remove_selected_building() -> void:
+	if _selected_building == null or is_in_move_mode():
+		return
+	if _selected_building.building_type == "starter_house":
+		action_blocked.emit()
+		feedback_message.emit("Your Starter Cottage cannot be removed.")
+		return
+
+	var target := _selected_building
+	var refund := maxi(1, int(target.build_cost / 2))
+	var b_name := target.display_name
+	_selected_building = null
+	_buildings.erase(target)
+	target.queue_free()
+
+	selection_changed.emit(null)
+	income_rate_changed.emit(get_total_income_per_minute())
+	building_refunded.emit(refund)
+	town_changed.emit()
+	feedback_message.emit("Removed %s (+$%d refund)" % [b_name, refund])
+
+
 func confirm_move() -> bool:
 	if _moving_building == null:
 		return false
@@ -215,6 +256,7 @@ func confirm_move() -> bool:
 	_evaluate_move_validity()
 	if not _is_move_valid:
 		_moving_building.play_blocked_shake()
+		action_blocked.emit()
 		feedback_message.emit("Space blocked — move to open grass away from buildings & scenery.")
 		return false
 
@@ -231,6 +273,7 @@ func confirm_move() -> bool:
 		placed_building.start_construction()
 		_selected_building = placed_building
 		placed_building.is_selected = true
+		building_purchased.emit(placed_building.build_cost)
 		selection_changed.emit(placed_building)
 
 	placed_building.play_confirm_bounce()
@@ -283,6 +326,7 @@ func _connect_building_signals(building: BuildingBase) -> void:
 
 func _on_building_construction_completed(building: BuildingBase) -> void:
 	income_rate_changed.emit(get_total_income_per_minute())
+	construction_finished_chime.emit()
 	town_changed.emit()
 	feedback_message.emit("%s built! (+$%d/min)" % [building.display_name, int(round(building.income_per_minute))])
 

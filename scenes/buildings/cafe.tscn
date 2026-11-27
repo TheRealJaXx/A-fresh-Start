@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/buildings/building_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/buildings/cafe.svg" id="2_cafe_tex"]
+
+[node name="Cafe" instance=ExtResource("1_base")]
+building_type = "cafe"
+display_name = "Sunny Cafe"
+footprint_radius = 90.0
+hit_box_size = Vector2(196, 178)
+hit_box_offset = Vector2(0, -48)
+build_time_seconds = 480.0
+income_per_minute = 115.0
+build_cost = 280
+
+[node name="Sprite2D" parent="VisualRoot" index="0"]
+position = Vector2(0, -56)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("2_cafe_tex")

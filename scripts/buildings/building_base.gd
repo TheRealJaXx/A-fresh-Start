@@ -11,6 +11,7 @@ signal income_generated(amount: int)
 @export var hit_box_offset := Vector2(0.0, -48.0)
 @export_range(1.0, 7200.0, 1.0) var build_time_seconds := 10.0
 @export var income_per_minute := 6.0
+@export var build_cost := 0
 
 var building_id := ""
 var is_selected := false:

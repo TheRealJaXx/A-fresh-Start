@@ -9,6 +9,7 @@ var _income_per_minute := 0.0
 @onready var _camera: CameraController = $CameraController
 @onready var _input_handler: InputHandler = $InputHandler
 @onready var _save_manager: SaveManager = $SaveManager
+@onready var _sound_manager: SoundManager = $SoundManager
 @onready var _hud: HUD = $HUD
 
 
@@ -21,15 +22,36 @@ func _ready() -> void:
 	_building_manager.move_validity_changed.connect(_on_move_validity_changed)
 	_building_manager.town_changed.connect(_save_town_state)
 	_building_manager.coins_earned.connect(_on_coins_earned)
+	_building_manager.building_purchased.connect(_on_building_purchased)
+	_building_manager.building_refunded.connect(_on_building_refunded)
+	_building_manager.action_blocked.connect(_sound_manager.play_blocked)
+	_building_manager.construction_finished_chime.connect(_sound_manager.play_complete_chime)
 	_building_manager.income_rate_changed.connect(_on_income_rate_changed)
 	_building_manager.feedback_message.connect(_hud.show_toast)
 
 	_hud.build_selected.connect(_on_build_selected)
-	_hud.move_requested.connect(_building_manager.start_moving_selected)
-	_hud.confirm_requested.connect(_building_manager.confirm_move)
-	_hud.cancel_requested.connect(_building_manager.cancel_move)
-	_hud.zoom_in_requested.connect(func() -> void: _camera.step_zoom(1.18))
-	_hud.zoom_out_requested.connect(func() -> void: _camera.step_zoom(1.0 / 1.18))
+	_hud.move_requested.connect(func() -> void:
+		_sound_manager.play_tap()
+		_building_manager.start_moving_selected()
+	)
+	_hud.remove_requested.connect(func() -> void:
+		_sound_manager.play_tap()
+		_building_manager.remove_selected_building()
+	)
+	_hud.confirm_requested.connect(_on_confirm_requested)
+	_hud.cancel_requested.connect(func() -> void:
+		_sound_manager.play_tap()
+		_building_manager.cancel_move()
+	)
+	_hud.sound_toggled.connect(_on_sound_toggled)
+	_hud.zoom_in_requested.connect(func() -> void:
+		_sound_manager.play_tap()
+		_camera.step_zoom(1.18)
+	)
+	_hud.zoom_out_requested.connect(func() -> void:
+		_sound_manager.play_tap()
+		_camera.step_zoom(1.0 / 1.18)
+	)
 	_hud.recenter_requested.connect(_on_recenter_requested)
 
 	_load_town_state()
@@ -53,7 +75,7 @@ func _notification(what: int) -> void:
 func _load_town_state() -> void:
 	var saved := _save_manager.load_town()
 	if saved.is_empty():
-		_coins = 0
+		_coins = WorldConfig.STARTING_COINS
 		_building_manager.initialize_town([])
 		_camera.restore_camera_state(WorldConfig.WORLD_CENTER, WorldConfig.DEFAULT_ZOOM)
 		_income_per_minute = _building_manager.get_total_income_per_minute()
@@ -61,7 +83,7 @@ func _load_town_state() -> void:
 		_save_town_state()
 		return
 
-	_coins = int(saved.get("coins", 0))
+	_coins = int(saved.get("coins", WorldConfig.STARTING_COINS))
 	var saved_buildings: Array = saved.get("buildings", [])
 	_building_manager.initialize_town(saved_buildings)
 	_income_per_minute = _building_manager.get_total_income_per_minute()
@@ -72,6 +94,7 @@ func _load_town_state() -> void:
 		var offline_earned := int(floor(_income_per_minute * (elapsed / 60.0)))
 		if offline_earned > 0:
 			_coins += offline_earned
+			_hud.show_toast("Welcome back! Earned +$%d while away" % offline_earned)
 
 	_hud.set_money(_coins, _income_per_minute)
 
@@ -105,6 +128,19 @@ func _on_coins_earned(amount: int) -> void:
 	if amount <= 0:
 		return
 	_coins += amount
+	_sound_manager.play_coin()
+	_hud.set_money(_coins, _income_per_minute)
+
+
+func _on_building_purchased(cost: int) -> void:
+	_coins = maxi(0, _coins - cost)
+	_sound_manager.play_build_start()
+	_hud.set_money(_coins, _income_per_minute)
+
+
+func _on_building_refunded(refund: int) -> void:
+	_coins += refund
+	_sound_manager.play_coin()
 	_hud.set_money(_coins, _income_per_minute)
 
 
@@ -117,11 +153,24 @@ func _on_selection_changed(building: BuildingBase) -> void:
 	if building == null:
 		_hud.show_idle()
 	else:
+		_sound_manager.play_tap()
 		_hud.show_selected(building)
 
 
 func _on_build_selected(building_type: String) -> void:
+	var cost := _building_manager.get_building_cost(building_type)
+	if _coins < cost:
+		_sound_manager.play_blocked()
+		_hud.show_toast("Need $%d to build (you have $%d)" % [cost, _coins])
+		return
+	_sound_manager.play_tap()
 	_building_manager.start_placing_new(building_type, _camera.get_target_position())
+
+
+func _on_confirm_requested() -> void:
+	if _building_manager.confirm_move():
+		if not _building_manager.is_placing_new():
+			_sound_manager.play_tap()
 
 
 func _on_move_mode_changed(is_moving: bool, building: BuildingBase, is_valid: bool) -> void:
@@ -137,7 +186,16 @@ func _on_move_validity_changed(is_valid: bool) -> void:
 	_hud.update_move_validity(is_valid)
 
 
+func _on_sound_toggled() -> void:
+	var next_muted := not _sound_manager.is_muted()
+	_sound_manager.set_muted(next_muted)
+	_hud.set_sound_muted(next_muted)
+	if not next_muted:
+		_sound_manager.play_tap()
+
+
 func _on_recenter_requested() -> void:
+	_sound_manager.play_tap()
 	var primary := _building_manager.get_primary_building()
 	var focus_pos := primary.position if primary != null else WorldConfig.WORLD_CENTER
 	_camera.focus_on_world_point(focus_pos, true)

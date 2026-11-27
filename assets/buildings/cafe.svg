@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="cafeRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69B7E8"/>
+      <stop offset="100%" stop-color="#3C89BD"/>
+    </linearGradient>
+    <linearGradient id="cafeWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9ED"/>
+      <stop offset="100%" stop-color="#F2E2C4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="128" cy="214" rx="102" ry="28" fill="#2A5824" opacity="0.24"/>
+
+  <!-- Patio terrace -->
+  <ellipse cx="176" cy="200" rx="44" ry="16" fill="#E6DFCF" stroke="#7A7367" stroke-width="3"/>
+  <rect x="42" y="190" width="130" height="22" rx="9" fill="#DCD4C4" stroke="#7A7367" stroke-width="3.5"/>
+
+  <!-- Cafe building -->
+  <rect x="40" y="110" width="128" height="88" rx="12" fill="url(#cafeWall)" stroke="#684932" stroke-width="5"/>
+  <rect x="40" y="180" width="128" height="18" rx="5" fill="#C4B9A5" stroke="#684932" stroke-width="4"/>
+
+  <!-- Cafe window & door -->
+  <rect x="54" y="138" width="44" height="34" rx="6" fill="#9EE7FF" stroke="#684932" stroke-width="3.5"/>
+  <path d="M110 198 L110 148 A15 15 0 0 1 140 148 L140 198 Z" fill="#9E5E36" stroke="#5A331C" stroke-width="4"/>
+  <circle cx="133" cy="175" r="3" fill="#FFE066"/>
+
+  <!-- Awning -->
+  <path d="M32 118 L176 118 L170 136 Q158 142 146 136 Q134 142 122 136 Q110 142 98 136 Q86 142 74 136 Q62 142 50 136 Q38 142 32 118 Z" fill="#FF8C5A" stroke="#7A341C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M56 118 L58 136 L74 136 L72 118 Z" fill="#FFFDF5"/>
+  <path d="M96 118 L98 136 L114 136 L112 118 Z" fill="#FFFDF5"/>
+  <path d="M136 118 L138 136 L154 136 L152 118 Z" fill="#FFFDF5"/>
+
+  <!-- Blue cafe roof -->
+  <path d="M26 118 L52 58 L156 58 L182 118 Z" fill="url(#cafeRoof)" stroke="#245B82" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="48" y="52" width="112" height="11" rx="5.5" fill="#2A6E9C" stroke="#245B82" stroke-width="3.5"/>
+
+  <!-- Coffee cup roof sign -->
+  <circle cx="104" cy="86" r="18" fill="#FFF7E2" stroke="#684932" stroke-width="3.5"/>
+  <path d="M94 84 L112 84 L110 95 Q103 98 96 95 Z" fill="#8C512B" stroke="#5A331C" stroke-width="2.5"/>
+  <path d="M112 86 Q118 86 117 91 Q116 94 111 93" fill="none" stroke="#5A331C" stroke-width="2.5"/>
+
+  <!-- Patio umbrella table -->
+  <ellipse cx="188" cy="196" rx="18" ry="8" fill="#FFF8EA" stroke="#684932" stroke-width="3"/>
+  <line x1="188" y1="150" x2="188" y2="194" stroke="#684932" stroke-width="4"/>
+  <path d="M156 154 Q188 124 220 154 Z" fill="#FF7597" stroke="#8C2D49" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M174 154 Q188 126 202 154 Z" fill="#FFFDF5"/>
+</svg>

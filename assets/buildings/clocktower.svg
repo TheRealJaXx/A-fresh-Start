@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="towerSpire" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5C78B8"/>
+      <stop offset="100%" stop-color="#364C82"/>
+    </linearGradient>
+    <linearGradient id="towerStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF5DF"/>
+      <stop offset="100%" stop-color="#E6D2AE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="128" cy="218" rx="84" ry="24" fill="#2A5824" opacity="0.26"/>
+
+  <!-- Stone plaza base -->
+  <rect x="64" y="196" width="128" height="22" rx="10" fill="#C9C1B0" stroke="#6E6659" stroke-width="3.5"/>
+
+  <!-- Lower tower base -->
+  <rect x="74" y="116" width="108" height="86" rx="10" fill="url(#towerStone)" stroke="#684932" stroke-width="5"/>
+  <!-- Corner stone quoins -->
+  <rect x="74" y="126" width="14" height="12" rx="2" fill="#D4C2A1" stroke="#684932" stroke-width="2.5"/>
+  <rect x="74" y="150" width="14" height="12" rx="2" fill="#D4C2A1" stroke="#684932" stroke-width="2.5"/>
+  <rect x="168" y="126" width="14" height="12" rx="2" fill="#D4C2A1" stroke="#684932" stroke-width="2.5"/>
+  <rect x="168" y="150" width="14" height="12" rx="2" fill="#D4C2A1" stroke="#684932" stroke-width="2.5"/>
+
+  <!-- Arched grand doorway -->
+  <path d="M108 202 L108 156 A20 20 0 0 1 148 156 L148 202 Z" fill="#8C512B" stroke="#5A331C" stroke-width="4.5"/>
+  <circle cx="139" cy="178" r="3.5" fill="#FFE066"/>
+
+  <!-- Upper clock belfry -->
+  <rect x="82" y="76" width="92" height="50" rx="8" fill="#FFF9EC" stroke="#684932" stroke-width="4.5"/>
+
+  <!-- Steep spire roof -->
+  <path d="M68 82 L128 16 L188 82 Z" fill="url(#towerSpire)" stroke="#233259" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="128" y1="8" x2="128" y2="20" stroke="#D49B2A" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="128" cy="10" r="6" fill="#FFE066" stroke="#8C5D1B" stroke-width="3"/>
+
+  <!-- Golden clock face -->
+  <circle cx="128" cy="100" r="24" fill="#FFFDF5" stroke="#D49B2A" stroke-width="5"/>
+  <circle cx="128" cy="100" r="20" fill="none" stroke="#8C5D1B" stroke-width="2"/>
+  <line x1="128" y1="100" x2="128" y2="86" stroke="#2E3A2F" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="128" y1="100" x2="139" y2="105" stroke="#2E3A2F" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="128" cy="100" r="3" fill="#D44E32"/>
+</svg>

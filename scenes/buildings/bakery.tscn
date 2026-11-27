@@ -11,6 +11,7 @@ hit_box_size = Vector2(188, 176)
 hit_box_offset = Vector2(0, -48)
 build_time_seconds = 45.0
 income_per_minute = 24.0
+build_cost = 45
 
 [node name="Sprite2D" parent="VisualRoot" index="0"]
 position = Vector2(0, -56)
