@@ -12,7 +12,7 @@ const DEFAULT_ZOOM := 1.0
 const TAP_SLOP_PX := 16.0
 const SAVE_PATH := "user://fresh_start_save.json"
 
-const STARTING_COINS := 30
+const STARTING_COINS := 75
 # Maximum build duration for top-tier buildings: 2 hours (7200 seconds).
 const MAX_BUILD_TIME_SEC := 7200.0
 

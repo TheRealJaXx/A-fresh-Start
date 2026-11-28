@@ -207,10 +207,8 @@ func start_placing_new(building_type: String, world_pos: Vector2) -> void:
 	_moving_building = preview
 	_buildings_container.add_child(preview)
 
-	var clamped := world_pos
-	if _environment != null:
-		clamped = _environment.clamp_to_playable_bounds(world_pos, preview.footprint_radius)
-	preview.set_world_position(clamped)
+	var spawn_pos := _find_best_spawn_position(world_pos, preview.footprint_radius)
+	preview.set_world_position(spawn_pos)
 	preview.is_moving = true
 
 	_evaluate_move_validity()
@@ -335,24 +333,44 @@ func _on_building_income_generated(amount: int) -> void:
 	coins_earned.emit(amount)
 
 
+func _find_best_spawn_position(preferred: Vector2, radius: float) -> Vector2:
+	var base := preferred
+	if _environment != null:
+		base = _environment.clamp_to_playable_bounds(preferred, radius)
+	if _is_position_valid_for_building(base, radius, _moving_building):
+		return base
+
+	for ring in [190.0, 260.0, 340.0, 430.0]:
+		for step in range(12):
+			var angle := (TAU * float(step)) / 12.0
+			var candidate := preferred + Vector2(cos(angle), sin(angle)) * ring
+			if _environment != null:
+				candidate = _environment.clamp_to_playable_bounds(candidate, radius)
+			if _is_position_valid_for_building(candidate, radius, _moving_building):
+				return candidate
+
+	return base
+
+
+func _is_position_valid_for_building(pos: Vector2, radius: float, ignored: BuildingBase) -> bool:
+	if _environment != null and not _environment.is_circle_clear(pos, radius):
+		return false
+	for other in _buildings:
+		if other == ignored or not is_instance_valid(other):
+			continue
+		if pos.distance_to(other.position) < (radius + other.footprint_radius):
+			return false
+	return true
+
+
 func _evaluate_move_validity() -> void:
 	if _moving_building == null:
 		return
-	var valid := true
-	var pos := _moving_building.position
-	var radius := _moving_building.footprint_radius
-
-	if _environment != null and not _environment.is_circle_clear(pos, radius):
-		valid = false
-
-	if valid:
-		for other in _buildings:
-			if other == _moving_building or not is_instance_valid(other):
-				continue
-			if pos.distance_to(other.position) < (radius + other.footprint_radius):
-				valid = false
-				break
-
+	var valid := _is_position_valid_for_building(
+		_moving_building.position,
+		_moving_building.footprint_radius,
+		_moving_building
+	)
 	var changed := (valid != _is_move_valid)
 	_is_move_valid = valid
 	_moving_building.is_placement_valid = valid

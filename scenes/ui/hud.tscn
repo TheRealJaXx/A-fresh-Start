@@ -85,24 +85,28 @@ theme_override_constants/separation = 8
 [node name="SoundButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
 custom_minimum_size = Vector2(86, 54)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 15
 text = "SFX On"
 
 [node name="ZoomOutButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
 custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 24
 text = "−"
 
 [node name="CenterButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
 custom_minimum_size = Vector2(86, 54)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 16
 text = "Center"
 
 [node name="ZoomInButton" type="Button" parent="SafeMargin/RootControl/TopRightControls"]
 custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 24
 text = "+"
 
@@ -112,10 +116,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -210.0
-offset_top = 12.0
-offset_right = 210.0
-offset_bottom = 56.0
+offset_left = -240.0
+offset_top = 88.0
+offset_right = 240.0
+offset_bottom = 136.0
 grow_horizontal = 2
 mouse_filter = 2
 
@@ -134,9 +138,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -330.0
-offset_top = -270.0
-offset_right = 330.0
+offset_left = -350.0
+offset_top = -286.0
+offset_right = 350.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 10
@@ -157,23 +161,39 @@ theme_override_constants/separation = 8
 layout_mode = 2
 theme_override_colors/font_color = Color(0.20, 0.30, 0.22, 1)
 theme_override_font_sizes/font_size = 15
-text = "Swipe & choose a building to place (max build: 2h)"
+text = "Swipe or tap ‹ › to browse • Tap a building (max build: 2h)"
 horizontal_alignment = 1
 
-[node name="BuildMenuScroll" type="ScrollContainer" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox"]
-custom_minimum_size = Vector2(610, 122)
+[node name="BuildMenuRow" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox"]
 layout_mode = 2
-horizontal_scroll_mode = 1
-vertical_scroll_mode = 0
-
-[node name="BuildMenuItems" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll"]
-layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 alignment = 1
 
-[node name="GazeboButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
-custom_minimum_size = Vector2(168, 112)
+[node name="ScrollLeftButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuRow"]
+custom_minimum_size = Vector2(44, 114)
 layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "‹"
+
+[node name="BuildMenuViewport" type="Control" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuRow"]
+clip_contents = true
+custom_minimum_size = Vector2(548, 116)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="BuildMenuItems" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuRow/BuildMenuViewport"]
+layout_mode = 0
+offset_right = 876.0
+offset_bottom = 114.0
+mouse_filter = 1
+theme_override_constants/separation = 12
+
+[node name="GazeboButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuRow/BuildMenuViewport/BuildMenuItems"]
+custom_minimum_size = Vector2(164, 112)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
 theme_override_constants/icon_max_width = 44
 theme_override_font_sizes/font_size = 13
 text = "Garden Gazebo
@@ -183,9 +203,11 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="BakeryButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
-custom_minimum_size = Vector2(168, 112)
+[node name="BakeryButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuRow/BuildMenuViewport/BuildMenuItems"]
+custom_minimum_size = Vector2(164, 112)
 layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
 theme_override_constants/icon_max_width = 44
 theme_override_font_sizes/font_size = 13
 text = "Cozy Bakery
@@ -195,9 +217,11 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="MarketButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
-custom_minimum_size = Vector2(168, 112)
+[node name="MarketButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuRow/BuildMenuViewport/BuildMenuItems"]
+custom_minimum_size = Vector2(164, 112)
 layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
 theme_override_constants/icon_max_width = 44
 theme_override_font_sizes/font_size = 13
 text = "Town Market
@@ -207,9 +231,11 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="CafeButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
-custom_minimum_size = Vector2(168, 112)
+[node name="CafeButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuRow/BuildMenuViewport/BuildMenuItems"]
+custom_minimum_size = Vector2(164, 112)
 layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
 theme_override_constants/icon_max_width = 44
 theme_override_font_sizes/font_size = 13
 text = "Sunny Cafe
@@ -219,9 +245,11 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="ClocktowerButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuScroll/BuildMenuItems"]
-custom_minimum_size = Vector2(174, 112)
+[node name="ClocktowerButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuRow/BuildMenuViewport/BuildMenuItems"]
+custom_minimum_size = Vector2(172, 112)
 layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
 theme_override_constants/icon_max_width = 44
 theme_override_font_sizes/font_size = 13
 text = "Grand Clocktower
@@ -230,6 +258,27 @@ icon = ExtResource("6_tower_icon")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
+
+[node name="ScrollRightButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/BuildMenuRow"]
+custom_minimum_size = Vector2(44, 114)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "›"
+
+[node name="ScrollTrack" type="ColorRect" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox"]
+custom_minimum_size = Vector2(548, 6)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0.84, 0.79, 0.68, 0.8)
+
+[node name="ScrollThumb" type="ColorRect" parent="SafeMargin/RootControl/BottomDock/BuildMenuPanel/BuildMenuVBox/ScrollTrack"]
+layout_mode = 0
+offset_right = 340.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.18, 0.62, 0.42, 0.95)
 
 [node name="BottomActionRow" type="HBoxContainer" parent="SafeMargin/RootControl/BottomDock"]
 layout_mode = 2
@@ -244,6 +293,7 @@ mouse_filter = 0
 [node name="BuildButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/BuildBar"]
 custom_minimum_size = Vector2(138, 52)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 17
 text = "+ Build"
 
@@ -266,12 +316,14 @@ vertical_alignment = 1
 [node name="MoveButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar/HBox"]
 custom_minimum_size = Vector2(110, 52)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 17
 text = "Move"
 
 [node name="RemoveButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/SelectionBar/HBox"]
 custom_minimum_size = Vector2(112, 52)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 16
 text = "Remove"
 
@@ -294,11 +346,13 @@ vertical_alignment = 1
 [node name="CancelButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/PlacementBar/HBox"]
 custom_minimum_size = Vector2(116, 52)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 17
 text = "Cancel"
 
 [node name="ConfirmButton" type="Button" parent="SafeMargin/RootControl/BottomDock/BottomActionRow/PlacementBar/HBox"]
 custom_minimum_size = Vector2(128, 52)
 layout_mode = 2
+focus_mode = 0
 theme_override_font_sizes/font_size = 17
 text = "Confirm"

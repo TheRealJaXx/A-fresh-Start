@@ -15,7 +15,7 @@ var _income_per_minute := 0.0
 
 func _ready() -> void:
 	_building_manager.setup(_environment)
-	_input_handler.setup(_camera, _building_manager)
+	_input_handler.setup(_camera, _building_manager, _hud)
 
 	_building_manager.selection_changed.connect(_on_selection_changed)
 	_building_manager.move_mode_changed.connect(_on_move_mode_changed)
@@ -161,9 +161,11 @@ func _on_build_selected(building_type: String) -> void:
 	var cost := _building_manager.get_building_cost(building_type)
 	if _coins < cost:
 		_sound_manager.play_blocked()
+		_hud.shake_build_option(building_type)
 		_hud.show_toast("Need $%d to build (you have $%d)" % [cost, _coins])
 		return
 	_sound_manager.play_tap()
+	_hud.close_build_menu()
 	_building_manager.start_placing_new(building_type, _camera.get_target_position())
 
 

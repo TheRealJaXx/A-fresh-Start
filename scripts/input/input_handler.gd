@@ -3,9 +3,11 @@ extends Node
 
 var _camera: CameraController
 var _building_manager: BuildingManager
+var _hud: HUD
 
 # Active touch tracking (touch_index -> screen_pos)
 var _touches: Dictionary = {}
+var _touch_started_on_ui: Dictionary = {}
 var _touch_start_pos := Vector2.ZERO
 var _touch_moved := false
 var _dragging_building := false
@@ -19,13 +21,15 @@ var _last_pinch_mid := Vector2.ZERO
 # Desktop mouse state
 var _mouse_left_down := false
 var _mouse_pan_down := false
+var _mouse_started_on_ui := false
 var _mouse_start_pos := Vector2.ZERO
 var _mouse_moved := false
 
 
-func setup(camera: CameraController, building_manager: BuildingManager) -> void:
+func setup(camera: CameraController, building_manager: BuildingManager, hud: HUD = null) -> void:
 	_camera = camera
 	_building_manager = building_manager
+	_hud = hud
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -48,8 +52,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		_handle_mouse_motion(mm)
 
 
+func _is_over_hud(screen_pos: Vector2) -> bool:
+	return _hud != null and _hud.is_screen_point_over_ui(screen_pos)
+
+
 func _handle_screen_touch(event: InputEventScreenTouch) -> void:
 	if event.pressed:
+		if _is_over_hud(event.position):
+			_touch_started_on_ui[event.index] = true
+			return
+		_touch_started_on_ui.erase(event.index)
 		_touches[event.index] = event.position
 		if _touches.size() == 1:
 			_pinching = false
@@ -61,6 +73,9 @@ func _handle_screen_touch(event: InputEventScreenTouch) -> void:
 			_pinching = true
 			_init_pinch_metrics()
 	else:
+		if _touch_started_on_ui.has(event.index):
+			_touch_started_on_ui.erase(event.index)
+			return
 		_touches.erase(event.index)
 		if _touches.size() == 1:
 			_pinching = false
@@ -77,7 +92,12 @@ func _handle_screen_touch(event: InputEventScreenTouch) -> void:
 
 
 func _handle_screen_drag(event: InputEventScreenDrag) -> void:
+	if _touch_started_on_ui.has(event.index):
+		return
 	if not _touches.has(event.index):
+		if _is_over_hud(event.position):
+			_touch_started_on_ui[event.index] = true
+			return
 		_touches[event.index] = event.position
 	else:
 		_touches[event.index] = event.position
@@ -103,20 +123,31 @@ func _handle_mouse_button(event: InputEventMouseButton) -> void:
 
 	match event.button_index:
 		MOUSE_BUTTON_WHEEL_UP:
-			if event.pressed:
+			if event.pressed and not _is_over_hud(event.position):
 				_camera.zoom_around_screen_point(1.12, event.position)
 		MOUSE_BUTTON_WHEEL_DOWN:
-			if event.pressed:
+			if event.pressed and not _is_over_hud(event.position):
 				_camera.zoom_around_screen_point(1.0 / 1.12, event.position)
 		MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_RIGHT:
+			if event.pressed and _is_over_hud(event.position):
+				return
 			_mouse_pan_down = event.pressed
 		MOUSE_BUTTON_LEFT:
 			if event.pressed:
+				if _is_over_hud(event.position):
+					_mouse_started_on_ui = true
+					_mouse_left_down = false
+					return
+				_mouse_started_on_ui = false
 				_mouse_left_down = true
 				_mouse_start_pos = event.position
 				_mouse_moved = false
 				_try_begin_building_drag(event.position)
 			else:
+				if _mouse_started_on_ui:
+					_mouse_started_on_ui = false
+					_mouse_left_down = false
+					return
 				var was_tap := _mouse_left_down and not _mouse_moved and not _dragging_building
 				_mouse_left_down = false
 				_dragging_building = false
@@ -126,7 +157,7 @@ func _handle_mouse_button(event: InputEventMouseButton) -> void:
 
 
 func _handle_mouse_motion(event: InputEventMouseMotion) -> void:
-	if _touches.size() > 0:
+	if _touches.size() > 0 or _mouse_started_on_ui:
 		return
 
 	if _mouse_pan_down:
